@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why Is My Flight Late? · U.S. Flight Delays 2015</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Why Is My Flight Late?</h1>
+      <p class="lede">5.33 million U.S. domestic flights in 2015 — where, when, and why delays happen.
+        Explore linked maps, filters, and time selections across 11 months (October excluded).</p>
+    </div>
+    <div class="controls">
+      <label>Airline <select id="airline"><option value="">All airlines</option></select></label>
+      <label>Airport <select id="airport"><option value="">All airports</option></select></label>
+      <button id="reset">Reset</button>
+    </div>
+  </header>
+  <div id="chips" class="chips"></div>
+
+  <main class="grid">
+    <section class="card">
+      <h2><span class="tag">A</span> Where? Airport delay map</h2>
+      <p class="sub">Circle size = flights, color = delay rate · click an airport</p>
+      <div id="view-a"></div>
+    </section>
+    <section class="card">
+      <h2><span class="tag">B</span> Which routes? Route network</h2>
+      <p class="sub" id="routes-sub"></p>
+      <div id="view-b"></div>
+    </section>
+    <section class="card">
+      <h2><span class="tag">C</span> When? Delay rate by weekday and hour</h2>
+      <p class="sub" id="heat-sub"></p>
+      <div id="view-c"></div>
+    </section>
+    <section class="card">
+      <h2><span class="tag">D</span> Why? Causes of delay over time</h2>
+      <p class="sub" id="stream-sub"></p>
+      <div id="view-d"></div>
+    </section>
+    <section class="card wide">
+      <h2><span class="tag">E</span> Compare two airlines side by side</h2>
+      <p class="sub" id="compare-sub"></p>
+      <div id="view-e"></div>
+    </section>
+  </main>
+
+  <footer>Data: U.S. DOT Bureau of Transportation Statistics, via Kaggle “2015 Flight Delays and Cancellations”.
+    Analyzed 5,332,914 flights; October excluded due to inconsistent airport identifiers. Delayed = arrived 15+ minutes late. DS 330 Visual Analytics final project.</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
